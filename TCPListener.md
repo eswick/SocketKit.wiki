@@ -1,5 +1,7 @@
 TCPListener listens for incoming connections and returns a `Connection` upon accepting them.
 
+It has one method, `accept()`, which listens for incoming connections and returns a `Connection` object upon accepting a new connection.
+
 ## Examples
 
 ```swift
