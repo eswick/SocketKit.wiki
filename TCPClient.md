@@ -7,7 +7,8 @@ It has one method, `connect()`, which initiates a connection with a server and r
 var client = try TCPClient(host: "google.com", port: 80)
 do {
     var stream = try client.connect()
-    
+    defer { try stream.close() }
+
     try stream.write("GET / HTTP/1.1\nUser-Agent: SocketKit/0.8.0\n\n")
     
     while true {
@@ -15,7 +16,6 @@ do {
         
         print(bytesRead)
     }
-    try stream.close()
 } catch let e as TCPClientError {
     switch e {
     case .ConnectFailed(let errCode):
