@@ -1,5 +1,7 @@
 TCPClient is used to initiate a connection with other servers.
 
+It has one method, `connect()`, which initiates a connection with a server and returns the `Connection` associated with it.
+
 ## Examples
 ```swift
 var client = try TCPClient(host: "google.com", port: 80)
